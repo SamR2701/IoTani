@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "421664230190",
+    "project_id": "greenhouseapp-ce3f7",
+    "storage_bucket": "greenhouseapp-ce3f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:421664230190:android:8070e5a6fc742c4bec08bf",
+        "android_client_info": {
+          "package_name": "com.example.greenhouse_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtvRj5bsiPTpG9IVDl1KAR3ik2-0yu6UM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:421664230190:android:dd2e55e351afc389ec08bf",
+        "android_client_info": {
+          "package_name": "com.example.greenhouse_app_new"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtvRj5bsiPTpG9IVDl1KAR3ik2-0yu6UM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:421664230190:android:ddab1a219584a156ec08bf",
+        "android_client_info": {
+          "package_name": "com.example.greenhouseapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtvRj5bsiPTpG9IVDl1KAR3ik2-0yu6UM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
