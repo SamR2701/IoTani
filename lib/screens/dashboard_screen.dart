@@ -27,5 +27,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
     mqttService.onKelembapanTanah = (value) {
       setState(() => kelembapanTanah = value);
     };
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Home")),
+      body: Center(
+        child: Text("Ini halaman home"),
+      ),
+    );
+  }
+}
+
+
+
 
     // Conn

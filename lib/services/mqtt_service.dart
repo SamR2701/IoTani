@@ -10,21 +10,28 @@ class MqttService {
 
   Future<void> connect() async {
     const host = '7725eeb26d7c4f02a4531ab2571d6c05.s1.eu.hivemq.cloud';
+
     client = MqttServerClient(host, 'flutter_client_007');
     client.secure = true;
     client.port = 8883;
+
     client.onBadCertificate = (dynamic _) => true;
 
-    final message = MqttConnectMessage().withClientIdentifier('flutter_client_007').startClean();
+    final message = MqttConnectMessage()
+        .withClientIdentifier('flutter_client_007')
+        .startClean();
+
     client.connectionMessage = message;
 
     try {
       await client.connect('tkk24836', 'T@ufik836');
+
       if (client.connectionStatus?.state == MqttConnectionState.connected) {
         print("🔥 Flutter terhubung ke HiveMQ Cloud!");
 
+        // Subscribe topic ESP
         client.subscribe("smartfarm/suhu", MqttQos.atLeastOnce);
-        client.subscribe("smartfarm/kelembapan_Udara", MqttQos.atLeastOnce);
+        client.subscribe("smartfarm/kelembapan_udara", MqttQos.atLeastOnce);
         client.subscribe("smartfarm/kelembapan_tanah", MqttQos.atLeastOnce);
 
         client.updates!.listen((messages) {
@@ -32,15 +39,23 @@ class MqttService {
           final payload = MqttPublishPayload.bytesToStringAsString(
               (msg.payload as MqttPublishMessage).payload.message);
 
+          print("📩 Topic: ${msg.topic}, Payload: $payload");
+
           switch (msg.topic) {
             case "smartfarm/suhu":
               if (onSuhu != null) onSuhu!(double.tryParse(payload) ?? 0);
               break;
-            case "smartfarm/kelembapan_Udara":
-              if (onKelembapanUdara != null) onKelembapanUdara!(double.tryParse(payload) ?? 0);
+
+            case "smartfarm/kelembapan_udara":
+              if (onKelembapanUdara != null) {
+                onKelembapanUdara!(double.tryParse(payload) ?? 0);
+              }
               break;
+
             case "smartfarm/kelembapan_tanah":
-              if (onKelembapanTanah != null) onKelembapanTanah!(double.tryParse(payload) ?? 0);
+              if (onKelembapanTanah != null) {
+                onKelembapanTanah!(double.tryParse(payload) ?? 0);
+              }
               break;
           }
         });
@@ -56,7 +71,10 @@ class MqttService {
   void publishControl(String topic, String message) {
     final builder = MqttClientPayloadBuilder();
     builder.addString(message);
+
     client.publishMessage(topic, MqttQos.atLeastOnce, builder.payload!);
+
     print("🚀 Publish ke $topic : $message");
   }
+
 }
